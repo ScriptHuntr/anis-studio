@@ -1,4 +1,4 @@
-const V = 'anis-studio-v1';
+const V = 'anis-studio-v2';
 const SHELL = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './img/avatar.jpg', './img/icon-192.png', './img/icon-512.png', './img/icon-maskable-512.png', './img/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

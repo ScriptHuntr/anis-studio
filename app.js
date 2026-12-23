@@ -320,6 +320,16 @@
     if (s.record) tips.push(['Ton record à copier', `« ${(strip(s.record.caption) || s.record.caption || 'Sans légende').slice(0, 70)} » — ${fmt(s.record.views)} vues. Reprends la même mécanique : une situation + une question.`]);
     $('#tips').innerHTML = tips.map((t, i) => `<div class="tip"><span class="tip-n num">${i + 1}</span><div><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div></div>`).join('');
 
+    const IDEAS = [
+      ["« افتح مشروع » — épisode 2 : التاكوس شوب", "« 100 مليون في الشهر… بصح شحال تخرجلك صافي؟ » Recettes, matières, loyer, salaires, électricité, impôts. 55–65 s. C'est la suite de ton record (garderie, 24 937 vues)."],
+      ["« بالأرقام: 10 … » classement", "« أغلى 10 ولايات في المعيشة » ou « 10 مهن: شحال يخلصو؟ » — 60 s, classement de 10 à 1. Termine par « شكون يستاهل رقم 1؟ ولايتك جات في القائمة؟ قولنا في الكومنتير ». (@dz_facts_dz : 107 486 vues)"],
+      ["« علاش » — essai animé", "« علاش السلع تنقص كل مرة؟ » ou « علاش كل الجزائريين يحوسو على نفس المشروع؟ » — 75–90 s, 3 chiffres clés. (@ultraalgeria : 428 000 vues avec 4 600 abonnés)"],
+      ["« حقك بالقانون »", "« 3 حقوق في القانون ما يعرفوهمش بزاف » : congé maternité 150 jours (dont 42 avant l'accouchement), prix réel d'un bien immobilier… 35–45 s. (@law.dz : 629 000 vues)"],
+      ["« قضية اليوم » — histoire 2D à épisodes", "Personnage récurrent, horodatage « اليوم 1 — 14:32 », cliffhanger et « اكتب توقّعك 👇 ». 60–90 s par épisode. (@bil.arqam : 740 000 vues)"],
+      ["« شحال يلزمك تخدم باش تشري X ? »", "« باش تشري PS5 (ou آيفون، طوموبيل)… شحال من شهر خدمة؟ » 30–45 s."]
+    ];
+    $('#compIdeas').innerHTML = IDEAS.map((t, i) => `<div class="tip"><span class="tip-n num">${i + 1}</span><div><strong>${esc(t[0])}</strong><span>${esc(t[1])}</span></div></div>`).join('');
+
     let saved = {}; try { saved = JSON.parse(localStorage.getItem('anis_check') || '{}'); } catch { }
     $('#checklist').innerHTML = CHECKS.map(([id, txt]) => `<button class="chk ${saved[id] ? 'on' : ''}" data-chk="${id}" role="checkbox" aria-checked="${!!saved[id]}"><span class="chk-box">${ic('check')}</span><span class="chk-t">${esc(txt)}</span></button>`).join('');
     const done = CHECKS.filter(([id]) => saved[id]).length;
