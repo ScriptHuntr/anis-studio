@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anis Studio — dashboard Anis Talks</title>
+<meta name="description" content="Dashboard mobile des reels Instagram d'Anis Talks : vues, likes, analyse et idées.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Anis Studio">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reels" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 .8 1 .8 2M11.5 3.5c0 1 .8 1 .8 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <img src="img/avatar.jpg" alt="Photo de profil Anis Talks" class="brand-av">
+      <div>
+        <div class="brand-name" id="brandName">Anis Talks</div>
+        <div class="brand-handle" id="brandHandle">@anis_talks123</div>
+      </div>
+    </div>
+    <span class="pill pill-acc" id="brandTag">دراهم</span>
+  </header>
+
+  <main>
+    <!-- ============ ACCUEIL ============ -->
+    <section class="view active" id="v-home" aria-label="Accueil">
+      <div class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-label">Abonnés</div>
+        <div class="hero-num num" id="hFollowers">—</div>
+        <div class="hero-sub"><span id="hMedia">—</span> reels publiés · <span id="hFollowing">—</span> abonnements</div>
+        <div class="hero-chip" id="hRecordChip" hidden>
+          <svg class="ic"><use href="#i-bolt"/></svg><span id="hRecordTxt"></span>
+        </div>
+        <div class="spark" id="sparkWrap" hidden>
+          <div class="spark-label">12 derniers reels</div>
+          <svg id="spark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="sparkle-host" id="heroSparkles"></div>
+      </div>
+
+      <div class="kpis" id="homeKpis"></div>
+
+      <div class="sec-head"><h2>Dernier reel</h2><button class="link" data-go="reels">Tout voir</button></div>
+      <div id="lastReel"></div>
+
+      <div class="sec-head"><h2>Cette semaine</h2><span class="muted" id="weekRange"></span></div>
+      <div class="recap" id="weekRecap"></div>
+      <p class="foot-note" id="genNote"></p>
+    </section>
+
+    <!-- ============ REELS ============ -->
+    <section class="view" id="v-reels" aria-label="Reels">
+      <div class="searchbar">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Rechercher un thème, #hashtag…" autocomplete="off" aria-label="Rechercher un reel">
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Filtres"></div>
+      <div class="list-meta" id="listMeta"></div>
+      <div class="list" id="postList"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-ill"><svg class="ic"><use href="#i-search"/></svg></div>
+        <h3>Aucun reel trouvé</h3>
+        <p>Essaie un autre mot-clé ou retire les filtres.</p>
+        <button class="btn btn-ghost" id="resetFilters">Tout afficher</button>
+      </div>
+    </section>
+
+    <!-- ============ ANALYSE ============ -->
+    <section class="view" id="v-stats" aria-label="Analyse">
+      <h1 class="page-title">Analyse</h1>
+      <p class="page-sub" id="statsSub"></p>
+      <div id="statKpis"></div>
+
+      <div class="card chart-card">
+        <div class="card-head"><h3>Accroche texte ou hashtags seuls ?</h3><span class="badge" id="hookBadge"></span></div>
+        <div id="chartHook" class="hbars"></div>
+        <p class="insight" id="hookInsight"></p>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Vues moyennes par durée</h3>
+        <div id="chartDur" class="hbars"></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Par nombre de hashtags</h3>
+        <div id="chartHash" class="hbars"></div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Par heure de publication <span class="muted">(Alger)</span></h3>
+        <div id="chartHour" class="hbars"></div>
+        <p class="insight" id="hourInsight"></p>
+      </div>
+
+      <div class="sec-head"><h2>Top 5 reels</h2></div>
+      <div class="top5" id="top5"></div>
+
+      <div class="card note-card">
+        <div class="note-ic"><svg class="ic"><use href="#i-cup"/></svg></div>
+        <div><strong>À retenir</strong><p id="retainTxt"></p></div>
+      </div>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="view" id="v-studio" aria-label="Studio">
+      <h1 class="page-title">Studio</h1>
+      <p class="page-sub">Ton prochain reel, préparé pour toi.</p>
+
+      <div class="card install" id="installCard">
+        <div class="install-av"><img src="img/avatar.jpg" alt=""></div>
+        <div class="install-txt">
+          <strong>Installer Anis Studio</strong>
+          <p id="installHint">Ajoute l'app sur ton écran d'accueil, comme une vraie app.</p>
+        </div>
+        <button class="btn btn-acc" id="btnInstall"><svg class="ic"><use href="#i-down"/></svg>Installer</button>
+      </div>
+
+      <div class="sec-head"><h2>Idées pour ton prochain reel</h2></div>
+      <div class="tips" id="tips"></div>
+
+      <div class="sec-head"><h2>Checklist</h2><span class="muted" id="checkCount"></span></div>
+      <div class="card checklist" id="checklist"></div>
+
+      <div class="card share-card">
+        <div>
+          <strong>Partager l'app</strong>
+          <p>Envoie le lien à ton équipe ou installe-la sur un autre téléphone.</p>
+        </div>
+        <button class="btn btn-ghost" id="btnShare"><svg class="ic"><use href="#i-share"/></svg>Partager</button>
+      </div>
+      <p class="foot-note" id="studioNote"></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button class="tab active" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>Accueil</span></button>
+    <button class="tab" data-tab="reels"><svg class="ic"><use href="#i-reels"/></svg><span>Reels</span></button>
+    <button class="tab" data-tab="stats"><svg class="ic"><use href="#i-chart"/></svg><span>Analyse</span></button>
+    <button class="tab" data-tab="studio"><svg class="ic"><use href="#i-bolt"/></svg><span>Studio</span></button>
+  </nav>
+</div>
+
+<div class="sheet-back" id="sheetBack" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail du reel" hidden>
+  <div class="sheet-grip"></div>
+  <div id="sheetBody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
